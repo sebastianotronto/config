@@ -147,6 +147,19 @@ doas rc-update add syncthing
 doas rc-service syncthing start
 
 
+print_log "Setting up workaround for security key"
+
+doas adduser sebastiano plugdev
+tmp_eudev_file=$(mktemp)
+cat <<EOF > "$tmp_eudev_file"
+# SafeNet eToken Fusion (Gemalto/Thales) 08e6:34d2
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="08e6", ATTRS{idProduct}=="34d2", TAG+="uaccess", GROUP="plugdev", MODE="0660"
+LABEL="fido_end"
+EOF
+doas mkdir -p /etc/udev/rules.d
+doas mv "$tmp_eudev_file" /etc/udev/rules.d/70-fido-etoken-fusion.rules
+
+
 print_log "Creating mail directory"
 
 mkdir -p mail

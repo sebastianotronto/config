@@ -21,6 +21,7 @@ kbd  # For console keyboard configuration
 zip rsync syncthing fzf sfeed yt-dlp mblaze msmtp isync oath-toolkit-oathtool
 lynx
 efibootmgr
+fido2  # security keys
 
 # Development tools
 build-base git git-email gdb valgrind clang20 python3 rust cargo hare
