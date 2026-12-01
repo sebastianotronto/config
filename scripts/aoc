@@ -18,7 +18,7 @@ fi
 
 editor="vi"
 file="a.cpp"
-basedir="/tmp/$HOME/src/aoc"
+basedir="$HOME/src/aoc"
 lynx_cookie_file="$(mktemp)"
 clibrowser="lynx -cookie_file=$lynx_cookie_file"
 
@@ -34,8 +34,8 @@ mkdir -p "$inputs"
 
 cd "$basedir/$year"
 
-# Download the puzzle input and save it to input.txt
-if [ ! -e input.txt ]; then
+# Download the puzzle input and save it to $inputs/$day
+if [ ! -e "$inputs/$day" ]; then
 	url="https://adventofcode.com/$year/day/$daynozero/input"
 	curl "$url" -H "cookie: session=$AOC_SESSION_COOKIE" -o "$inputs/$day"
 fi
@@ -44,18 +44,20 @@ fi
 url="https://adventofcode.com/$year/day/$daynozero"
 curl "$url" | sed -n '/<pre><code>/,/<\/code><\/pre>/ p' | (\
 	i=1
-	file="$day/code-$i.txt"
+	file_no_id="$basedir/$year/$day/test-input"
 	rm -f "$file"
 	IFS=''
 	while read -r line; do
 		if [ "$line" = "</code></pre>" ]; then
 			i=$((i + 1))
-			rm -f "$file"
+			rm -f "$file_no_id-$i"
 		else
-			echo "$line" | sed 's/<.*>//g' >> "$file"
+			echo "$line" | sed 's/<.*>//g' >> "$file_no_id-$i"
 		fi
 	done
 )
+
+exit 0
 
 # Open lynx in its own windows, and an editor and a terminal in split view.
 printf 'adventofcode.com\tFALSE\t/\tTRUE\t2079722976\tsession\t%s' \
