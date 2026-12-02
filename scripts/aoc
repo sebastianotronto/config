@@ -37,7 +37,7 @@ cd "$basedir/$year"
 # Download the puzzle input and save it to $inputs/$day
 if [ ! -e "$inputs/$day" ]; then
 	url="https://adventofcode.com/$year/day/$daynozero/input"
-	curl "$url" -H "cookie: session=$AOC_SESSION_COOKIE" -o "$inputs/$day"
+	curl "$url" -H "cookie: session=$AOC_SESSION_COOKIE" -o "$day/$input"
 fi
 
 # Download the problem statement page and split out the code blocks
@@ -57,15 +57,13 @@ curl "$url" | sed -n '/<pre><code>/,/<\/code><\/pre>/ p' | (\
 	done
 )
 
-exit 0
-
 # Open lynx in its own windows, and an editor and a terminal in split view.
 printf 'adventofcode.com\tFALSE\t/\tTRUE\t2079722976\tsession\t%s' \
 	"$AOC_SESSION_COOKIE" > "$lynx_cookie_file"
 
 tmux \
-	send-keys cd "$basedir/$year" C-m \; \
-	send-keys "$editor" C-m \; \
+	send-keys "cd $basedir/$year" C-m \; \
+	send-keys "$editor $day/$file" C-m \; \
 	split-window -h -c "$basedir/$year" \; \
 	select-pane -t 0 \; \
 	new-window -c "$basedir/$year" \; \
