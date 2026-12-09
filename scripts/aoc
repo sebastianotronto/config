@@ -27,25 +27,19 @@ day="${2:-$(date +'%d')}"
 daynozero="$(echo "$day" | sed 's/^0//')"
 
 editpath="$basedir/$year/$day/$file"
-inputs="$basedir/$year/inputs"
-
 mkdir -p "$basedir/$year/$day"
-mkdir -p "$inputs"
-
 cd "$basedir/$year"
 
 # Download the puzzle input and save it to $inputs/$day
-if [ ! -e "$inputs/$day" ]; then
-	url="https://adventofcode.com/$year/day/$daynozero/input"
-	curl "$url" -H "cookie: session=$AOC_SESSION_COOKIE" -o "$day/$input"
-fi
+url="https://adventofcode.com/$year/day/$daynozero/input"
+curl "$url" -H "cookie: session=$AOC_SESSION_COOKIE" -o "$day/input"
 
 # Download the problem statement page and split out the code blocks
 url="https://adventofcode.com/$year/day/$daynozero"
 curl "$url" | sed -n '/<pre><code>/,/<\/code><\/pre>/ p' | (\
 	i=1
 	file_no_id="$basedir/$year/$day/test-input"
-	rm -f "$file"
+	rm -f "$file_no_id"
 	IFS=''
 	while read -r line; do
 		if [ "$line" = "</code></pre>" ]; then
