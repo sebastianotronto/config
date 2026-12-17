@@ -30,7 +30,7 @@ getnew() {
 
 		# Get new feed items
 		tmp=$(mktemp)
-		curl -s "$url" | sfeed | \
+		curl -Ls "$url" | sfeed | \
 		awk -v lr="$lr" '$1 > lr {print $0}' | \
 		tee "$tmp" | sfeed_plain >> "$d"
 
